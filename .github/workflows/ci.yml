@@ -21,14 +21,14 @@ jobs:
       - name: Validar inventario y dispositivo
         run: |
           python3 - <<'PY'
-import json
-apps = json.load(open('inventory/apps.json', encoding='utf-8'))
-dev = json.load(open('inventory/dispositivo.json', encoding='utf-8'))
-assert apps['esquema'] == 1
-assert len(apps['apps']) > 0
-assert dev['ip'] == '192.168.1.25'
-print(f"Inventario OK: {len(apps['apps'])} apps para {dev['nombre']}")
-PY
+          import json
+          apps = json.load(open('inventory/apps.json', encoding='utf-8'))
+          dev = json.load(open('inventory/dispositivo.json', encoding='utf-8'))
+          assert apps['esquema'] == 1
+          assert len(apps['apps']) > 0
+          assert dev['ip'] == '192.168.1.25'
+          print(f"Inventario OK: {len(apps['apps'])} apps para {dev['nombre']}")
+          PY
 
       - name: Comprobar documentación
         run: |

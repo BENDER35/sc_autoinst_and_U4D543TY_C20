@@ -76,12 +76,12 @@ git ls-remote https://github.com/BENDER35/sc_autoinst_and_U4D543TY_C20.git refs/
 
 ## Estado de la verificación
 
-- [ ] Repositorios creados en GitHub y GitLab
-- [ ] Secrets `GL_TOKEN` y `GITLAB_TOKEN` configurados en GitHub Actions
-- [ ] Variable `GH_TOKEN` configurada en GitLab CI
-- [ ] Push de prueba GitHub → GitLab
-- [ ] Push de prueba GitLab → GitHub
-- [ ] Hashes finales iguales en `main`
+- [x] Repositorios creados en GitHub y GitLab
+- [x] Secrets `GL_TOKEN` y `GITLAB_TOKEN` configurados en GitHub Actions
+- [x] Variable `GH_TOKEN` configurada en GitLab CI
+- [x] Push de prueba GitHub → GitLab
+- [x] Push de prueba GitLab → GitHub
+- [x] Hashes finales iguales en `main`
 
 ## Recuperación
 
