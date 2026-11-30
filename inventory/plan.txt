@@ -1,0 +1,45 @@
+PLAN ANDROID PARA Android_U4D543TY (192.168.1.25)
+========================================================================
+Este fichero es una muestra generada en Linux. Regeneralo dentro del dispositivo:
+  bash scripts/auto_install_android.sh --plan --report inventory/plan.txt
+
+INFORME DE INSTALACIÓN ANDROID
+================================
+Generado: 2026-11-28T07:00:25Z
+Inventario: inventory/apps.json | Dispositivo: inventory/dispositivo.json
+Destino previsto: Android_U4D543TY (192.168.1.25, móvil Android) — ejecutar --plan en Termux
+Espacio utilizable: 295280 MB (margen 512 MB)
+Candidatos del inventario: 49
+Ya instalados: 6
+Descartados por API baja: 0
+Descartados sin tienda: 29
+Descartados no disponible en repositorio: 0
+Descartados por falta de espacio: 0
+Espacio estimado necesario: 453 MB
+
+PAQUETERÍA TERMUX (se instala con pkg)
+-------------------------------------
+  7zip                             12 MB  7zip
+  adb                              15 MB  adb
+  bash                              8 MB  bash
+  btop                             10 MB  btop++
+  cmake                            40 MB  cmake
+  curl                              6 MB  curl
+  proot-distro                    120 MB  docker-buildx-plugin
+  ffmpeg                           90 MB  ffmpeg
+  openssh                          18 MB  FileZilla
+  git                              20 MB  git
+  htop                              8 MB  Htop
+  imagemagick                      80 MB  ImageMagick (color depth=q16)
+  jq                                6 MB  jq
+  vim                              20 MB  Vim
+
+APLICACIONES ANDROID (requieren confirmación en la tienda)
+--------------------------------------------------------
+
+AVISOS
+------
+  - Las apps de Play/F-Droid no se pueden silenciar: Android exige confirmación manual.
+  - Los tamaños son estimaciones del catálogo, no valores reales de la tienda.
+  - En CPU x86/x86_64 (emulador) algunas apps ARM pueden no estar disponibles.
+  - Revisa 'alternativas' y 'notas' en inventory/apps.json antes de instalar.

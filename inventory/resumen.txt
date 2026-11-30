@@ -1,0 +1,21 @@
+INVENTARIO ANDROID — DISPOSITIVO Android_U4D543TY
+========================================================================
+IP: 192.168.1.25 | MAC: 62:e6:95:2f:b6:40 | Tipo: móvil Android
+Evidencia: mDNS Android_U4D543TY.local + servicio _nearbypresence._tcp en el puerto 33051
+Perfil: móvil | Tiendas: Play Store, F-Droid, Termux
+Perfil de móvil: prioriza apps de usuario y paquetes Termux; mantiene margen de 512 MB.
+
+INVENTARIO DE APLICACIONES -> ANDROID
+========================================
+Generado: 2026-11-28T07:00:24+00:00
+Sistema: Ubuntu 26.04.1 LTS (x86_64)
+
+Aplicaciones detectadas: 897
+Auto-instalables:        115
+Sin equivalente directo: 591
+
+Discos detectados:
+  /dev/sdb2          /                              982.24 GB  (libre 310.16 GB)
+  /dev/sdb1          /boot/efi                        1.12 GB  (libre 1.11 GB)
+  /dev/sda1          /mnt/332d36fb-a488-4c44-b26b-4fb35812ef2d  1967.86 GB  (libre 1197.78 GB)
+  /dev/sdc1          /mnt/f902e01f-2836-4843-a208-172e07302a52   983.35 GB  (libre 335.01 GB)

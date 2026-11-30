@@ -1,0 +1,15 @@
+{
+  "detectado": "2026-11-30T09:20:09+01:00",
+  "nombre": "Android_U4D543TY",
+  "ip": "192.168.1.25",
+  "mac": "62:e6:95:2f:b6:40",
+  "tipo": "móvil Android",
+  "perfil": "móvil",
+  "evidencia": "mDNS Android_U4D543TY.local + servicio _nearbypresence._tcp en el puerto 33051",
+  "tiendas": [
+    "Play Store",
+    "F-Droid",
+    "Termux"
+  ],
+  "metodo": "descubrimiento pasivo: mDNS/avahi-browse + ARP + sondeo TCP de banners"
+}

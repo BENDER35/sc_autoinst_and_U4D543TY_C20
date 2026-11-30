@@ -1,0 +1,7 @@
+# Informes y temporales
+*.log
+*.swp
+.DS_Store
+__pycache__/
+*.pyc
+*.zip

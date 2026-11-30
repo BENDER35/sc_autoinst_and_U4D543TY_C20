@@ -1,0 +1,48 @@
+name: Validate Android autoinstaller
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validar catálogo de equivalencias
+        run: python3 tools/verify_catalog.py catalog/mapping.tsv
+
+      - name: Validar inventario y dispositivo
+        run: |
+          python3 - <<'PY'
+import json
+apps = json.load(open('inventory/apps.json', encoding='utf-8'))
+dev = json.load(open('inventory/dispositivo.json', encoding='utf-8'))
+assert apps['esquema'] == 1
+assert len(apps['apps']) > 0
+assert dev['ip'] == '192.168.1.25'
+print(f"Inventario OK: {len(apps['apps'])} apps para {dev['nombre']}")
+PY
+
+      - name: Comprobar documentación
+        run: |
+          for f in README.md README_EN.md README_AST.md LICENSE \
+                   inventory/apps.json inventory/dispositivo.json \
+                   docs/GUIA-DIDACTICA-ES.md docs/GUIDE-EN.md \
+                   docs/GUIDA-DIDACTICA-AST.md docs/MIRROR.md; do
+            test -s "$f" || { echo "Falta $f" >&2; exit 1; }
+          done
+
+      - name: Sintaxis y plan seguro
+        run: |
+          bash -n scripts/auto_install_android.sh
+          bash -n scripts/mirror-to-github.sh
+          bash -n scripts/mirror-to-gitlab.sh
+          bash scripts/auto_install_android.sh --plan --report /tmp/plan-sc_autoinst_and_U4D543TY_C20.txt
+          tail -5 /tmp/plan-sc_autoinst_and_U4D543TY_C20.txt

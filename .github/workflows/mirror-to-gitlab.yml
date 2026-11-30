@@ -1,0 +1,66 @@
+name: Mirror GitHub -> GitLab
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror-github-gitlab
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar identidad
+        run: |
+          git config user.name mirror-bot
+          git config user.email mirror-bot@users.noreply.github.com
+
+      - name: Evitar bucles de sincronización
+        id: guard
+        run: |
+          MSG="$(git log -1 --pretty=%B)"
+          echo "$MSG"
+          if printf '%s' "$MSG" | grep -q '\[skip mirror\]'; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Commit generado por el mirror: no se reenvía."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Token de GitLab
+        if: steps.guard.outputs.skip != 'true'
+        env:
+          GL_TOKEN: ${{ secrets.GL_TOKEN }}
+        run: |
+          test -n "$GL_TOKEN" || { echo "Falta el secreto GL_TOKEN" >&2; exit 1; }
+
+      - name: Sincronizar con GitLab
+        if: steps.guard.outputs.skip != 'true'
+        env:
+          GL_TOKEN: ${{ secrets.GL_TOKEN }}
+        run: |
+          git remote add gitlab "https://oauth2:${GL_TOKEN}@gitlab.com/BENDER_5000/sc_autoinst_and_U4D543TY_C20.git"
+          git fetch gitlab main || true
+          LOCAL="$(git rev-parse HEAD)"
+          REMOTE="$(git rev-parse FETCH_HEAD 2>/dev/null || true)"
+          if [ -n "$REMOTE" ] && [ "$LOCAL" != "$REMOTE" ]; then
+            git merge --no-edit -m "chore: sync from GitLab [skip mirror]" FETCH_HEAD \
+              || { echo "Conflicto al fusionar GitLab -> GitHub" >&2; exit 1; }
+          fi
+          if ! git log -1 --pretty=%B | grep -q '\[skip mirror\]'; then
+            git commit --allow-empty -m "chore: mirror from GitHub [skip mirror]"
+          fi
+          git push gitlab HEAD:main
+          git push origin HEAD:main
+          git push gitlab --tags || true
+          echo "Sincronizado GitHub -> GitLab: $(git rev-parse HEAD)"

@@ -1,0 +1,150 @@
+# pattern<TAB>nombre_android<TAB>tipo<TAB>id<TAB>categoria<TAB>MB_estimados<TAB>api_min<TAB>auto<TAB>alternativas<TAB>notas
+# tipo: play | fdroid | termux | apk | search | none
+# auto: 1 = se puede intentar automáticamente, 0 = sólo se informa / se abre búsqueda
+# Un pattern que empieza por '=' exige coincidencia exacta del nombre normalizado.
+=firefox	Firefox	play	org.mozilla.firefox	WebBrowser	140	21	1	fdroid:org.mozilla.firefox|search:Firefox	Navegador oficial.
+brave	Brave Browser	play	com.brave.browser	WebBrowser	120	23	1	search:Brave	Navegador oficial.
+google chrome	Google Chrome	play	com.android.chrome	WebBrowser	150	21	1	search:Chrome	Navegador oficial.
+=chrome	Google Chrome	play	com.android.chrome	WebBrowser	150	21	1	search:Chrome	Navegador oficial.
+microsoft edge	Microsoft Edge	play	com.microsoft.emmx	WebBrowser	130	23	1	search:Microsoft Edge	Navegador oficial.
+opera	Opera Browser	play	com.opera.browser	WebBrowser	115	21	1	search:Opera	Navegador oficial.
+librewolf	Firefox (alternativa privacy)	play	org.mozilla.firefox	WebBrowser	140	21	1	fdroid:org.mozilla.firefox	LibreWolf no tiene app Android oficial; se propone Firefox.
+waterfox	Firefox (alternativa)	play	org.mozilla.firefox	WebBrowser	140	21	1	fdroid:org.mozilla.firefox	Waterfox no tiene app Android oficial.
+tor browser	Tor Browser	play	org.torproject.torbrowser	WebBrowser	100	23	1	fdroid:org.torproject.torbrowser	Navegador Tor oficial.
+chromium	Chromium (F-Droid)	fdroid	org.chromium.chrome	WebBrowser	130	23	1	play:com.android.chrome	Disponible según repositorio F-Droid.
+midori	Midori Browser	search	Midori Browser	WebBrowser	80	21	0	fdroid:Midori	No se ha verificado el ID del paquete.
+web browser	Firefox	play	org.mozilla.firefox	WebBrowser	140	21	1	fdroid:org.mozilla.firefox	Navegador genérico del sistema.
+
+thunderbird	K-9 Mail	fdroid	com.fsck.k9	Email	25	21	1	play:com.fsck.k9	Thunderbird no tiene versión Android; K-9 Mail es la alternativa recomendada por Mozilla.
+=evolution	K-9 Mail	fdroid	com.fsck.k9	Email	25	21	1	search:correo	Alternativa de correo.
+=geary	K-9 Mail	fdroid	com.fsck.k9	Email	25	21	1	search:correo	Alternativa de correo.
+mail reader	K-9 Mail	fdroid	com.fsck.k9	Email	25	21	1	search:correo	Lector de correo genérico.
+=gmail	Gmail	play	com.google.android.gm	Email	60	21	1	fdroid:com.fsck.k9	Correo de Google.
+
+telegram	Telegram	play	org.telegram.messenger	InstantMessaging	70	21	1	fdroid:org.telegram.messenger	Cliente oficial.
+signal	Signal	play	org.thoughtcrime.securesms	InstantMessaging	80	23	1	fdroid:org.thoughtcrime.securesms	Mensajería privada.
+whatsapp	WhatsApp	play	com.whatsapp	InstantMessaging	90	21	1	search:WhatsApp	Cliente oficial.
+discord	Discord	play	com.discord	InstantMessaging	100	23	1	search:Discord	Cliente oficial.
+element	Element	play	im.vector.app	InstantMessaging	95	23	1	fdroid:im.vector.app	Cliente Matrix.
+hexchat	IRC client (F-Droid)	fdroid	IRC client	InstantMessaging	15	21	0	search:IRC	No se ha verificado un ID único; se abre búsqueda.
+pidgin	Mensajería multiprotocolo	search	messenger multi protocol	InstantMessaging	40	21	0	fdroid:chat	Pidgin no tiene versión Android oficial.
+zoom	Zoom	play	us.zoom.videomeetings	InstantMessaging	120	23	1	search:Zoom	Cliente oficial.
+teams	Microsoft Teams	play	com.microsoft.teams	InstantMessaging	110	23	1	search:Teams	Cliente oficial.
+=im	Element	play	im.vector.app	InstantMessaging	95	23	1	search:chat	Mensajería instantánea.
+
+anydesk	AnyDesk	play	com.anydesk.anydeskandroid	RemoteAccess	35	21	1	search:AnyDesk	Control remoto oficial.
+teamviewer	TeamViewer	play	com.teamviewer.teamviewer	RemoteAccess	45	21	1	search:TeamViewer	Control remoto oficial.
+rustdesk	RustDesk	search	RustDesk Remote Desktop	RemoteAccess	30	23	0	fdroid:RustDesk	Se abre búsqueda porque el ID puede variar por distribución.
+vnc viewer	VNC Viewer	play	com.realvnc.vncviewer	RemoteAccess	20	21	1	fdroid:VNC Viewer	Cliente VNC oficial.
+remote access	VNC Viewer	play	com.realvnc.vncviewer	RemoteAccess	20	21	1	search:VNC	Acceso remoto.
+scrcpy	No necesario en Android	none	scrcpy	Utility	0	21	0	none	scrcpy controla Android desde el PC; en el móvil no aplica.
+droidcam	DroidCam	play	com.dev47apps.droidcam	Video	25	21	1	search:DroidCam	Usa el móvil como cámara web.
+kde connect	KDE Connect	play	org.kde.kdeconnect_tp	Utility	15	21	1	fdroid:org.kde.kdeconnect_tp	Sincronización con el escritorio.
+cloudflare	warp (Cloudflare)	search	Cloudflare WARP	Utility	30	23	0	search:WARP	El ID varía según región.
+windscribe	Windscribe VPN	play	com.windscribe.vpn	Utility	45	23	1	search:Windscribe	VPN oficial.
+
+vlc	VLC	play	org.videolan.vlc	Video	70	21	1	fdroid:org.videolan.vlc	Reproductor oficial.
+=mpv	mpv (Termux)	termux	mpv	Video	40	24	1	termux:ffmpeg	Reproductor por línea de órdenes en Termux.
+rhythmbox	VLC	play	org.videolan.vlc	Audio	70	21	1	fdroid:org.videolan.vlc	Alternativa de reproductor musical.
+parole	VLC	play	org.videolan.vlc	Video	70	21	1	fdroid:org.videolan.vlc	Alternativa de reproductor.
+spotify	Spotify	play	com.spotify.music	Audio	110	21	1	search:Spotify	Cliente oficial.
+audacity	Editor de audio (alternativa)	search	audio editor	Audio	35	21	0	fdroid:Audio Recorder	Audacity no tiene app Android oficial.
+obs studio	App de streaming (alternativa)	search	live streaming	Video	60	23	0	search:streaming	OBS no tiene versión Android oficial.
+kazam	Grabador de pantalla	search	screen recorder	Video	30	21	0	fdroid:screen recorder	Alternativa según tienda.
+vokoscreen	Grabador de pantalla	search	screen recorder	Video	30	21	0	search:screen recorder	Alternativa según tienda.
+blanket	Sonido ambiental	search	ambient sound	Audio	20	21	0	fdroid:ambient sound	Alternativa según tienda.
+deemix	Descarga de música	search	offline music	Audio	25	21	0	search:music offline	Alternativa legal según tienda.
+ytdownloader	Descargador de vídeo	search	video downloader	Video	25	21	0	fdroid:video downloader	Alternativa según tienda.
+stremio	Stremio	search	Stremio	Video	70	23	0	search:Stremio	Verificar ID en la tienda.
+=ffmpeg	ffmpeg (Termux)	termux	ffmpeg	Utility	90	24	1	termux:mpv	Herramienta multimedia por CLI.
+
+libreoffice	WPS Office	play	cn.wps.moffice_eng	Office	150	21	1	search:WPS Office	LibreOffice no tiene app Android oficial; WPS es la alternativa más cercana.
+abiword	WPS Office	play	cn.wps.moffice_eng	Office	150	21	1	search:WPS Office	Alternativa de procesador de textos.
+gnumeric	WPS Office (hojas de cálculo)	play	cn.wps.moffice_eng	Office	150	21	1	search:spreadsheet	Alternativa de hojas de cálculo.
+=calc	WPS Office (hojas de cálculo)	play	cn.wps.moffice_eng	Office	150	21	1	search:spreadsheet	Alternativa.
+=writer	WPS Office	play	cn.wps.moffice_eng	Office	150	21	1	search:WPS Office	Alternativa.
+=impress	WPS Office (presentaciones)	play	cn.wps.moffice_eng	Office	150	21	1	search:WPS Office	Alternativa.
+evince	Visor de PDF	play	com.google.android.apps.pdfviewer	Office	40	21	1	fdroid:PDF viewer	Visor de documentos.
+atril	Visor de PDF	play	com.google.android.apps.pdfviewer	Office	40	21	1	fdroid:PDF viewer	Visor de documentos.
+=xpdf	Visor de PDF	play	com.google.android.apps.pdfviewer	Office	40	21	1	fdroid:PDF viewer	Visor de documentos.
+calibre	Lector de libros (alternativa)	search	ebook reader	Office	35	21	0	fdroid:ebook reader	Calibre no tiene app Android oficial; hay lectores compatibles.
+=z-library	Lector de libros	search	ebook reader	Office	35	21	0	search:ebook	Verificar disponibilidad legal.
+autofirma	Firma electrónica (alternativa)	search	firma electronica	Office	30	23	0	none	Autofirma es específica del escritorio; en Android usa la app oficial de tu entidad.
+fnmt	Firma electrónica (alternativa)	search	firma electronica	Office	30	23	0	none	Depende del certificado y del proveedor.
+jsignpdf	Firmar PDF (alternativa)	search	sign PDF	Office	25	21	0	search:PDF sign	No hay equivalente directo verificado.
+=passes	Passes (F-Droid)	fdroid	me.sanchezrodriguez.passes	Office	10	21	1	search:Passes	Pases de viaje sin conexión.
+pdf mix tool	Editor de PDF (alternativa)	search	PDF editor	Office	35	21	0	fdroid:PDF editor	No hay equivalente directo verificado.
+
+gimp	Editor de imágenes (alternativa)	search	image editor	Graphics	60	21	0	fdroid:image editor	GIMP no tiene versión Android oficial; MediBang/Krita son alternativas.
+krita	Krita	search	Krita	Graphics	90	23	0	play:Krita	Krita tiene edición Android en algunos canales; verifica la tienda.
+pinta	Editor de imágenes (alternativa)	search	image editor	Graphics	40	21	0	fdroid:image editor	Sin equivalente directo verificado.
+ristretto	Galería de imágenes	fdroid	com.simplemobiletools.gallery	Graphics	25	21	1	search:gallery	Alternativa de galería.
+image viewer	Galería de imágenes	fdroid	com.simplemobiletools.gallery	Graphics	25	21	1	search:gallery	Visor de imágenes.
+imagemagick	ImageMagick (Termux)	termux	imagemagick	Graphics	80	24	1	termux:ffmpeg	Herramientas de imagen por CLI.
+simple-scan	Escáner (alternativa)	search	document scanner	Graphics	40	21	0	search:scanner	Depende del hardware.
+=inkscape	Editor vectorial (alternativa)	search	vector editor	Graphics	50	21	0	fdroid:vector editor	Sin equivalente directo verificado.
+
+vim	Vim (Termux)	termux	vim	TextEditor	20	24	1	termux:nano	Editor por terminal.
+mousepad	Markor (editor de texto)	fdroid	net.gsantner.markor	TextEditor	12	21	1	play:Markor	Alternativa ligera a Mousepad/gedit.
+text editor	Markor (editor de texto)	fdroid	net.gsantner.markor	TextEditor	12	21	1	play:Markor	Editor de texto/markdown.
+=gedit	Markor (editor de texto)	fdroid	net.gsantner.markor	TextEditor	12	21	1	play:Markor	Editor de texto.
+terminal	Termux	play	com.termux	Utility	35	24	1	fdroid:com.termux	Entorno de terminal y paquetes.
+xterm	Termux	play	com.termux	Utility	35	24	1	fdroid:com.termux	Emulador de terminal.
+=bash	bash (Termux)	termux	bash	Utility	8	24	1	termux:zsh	Shell.
+=zsh	zsh (Termux)	termux	zsh	Utility	10	24	1	termux:bash	Shell.
+=fish	fish (Termux)	termux	fish	Utility	12	24	1	termux:bash	Shell.
+=git	git (Termux)	termux	git	Development	20	24	1	termux:openssh	Control de versiones.
+=curl	curl (Termux)	termux	curl	Utility	6	24	1	termux:wget	Cliente HTTP.
+=wget	wget (Termux)	termux	wget	Utility	6	24	1	termux:curl	Descargas HTTP.
+=python	Python (Termux)	termux	python	Development	80	24	1	termux:python-numpy	Lenguaje Python.
+=nodejs	Node.js (Termux)	termux	nodejs-lts	Development	70	24	1	termux:nodejs	JavaScript en terminal.
+=clang	clang (Termux)	termux	clang	Development	250	24	1	termux:make	Compilador C/C++.
+=make	make (Termux)	termux	make	Development	8	24	1	termux:clang	Herramienta de compilación.
+=cmake	cmake (Termux)	termux	cmake	Development	40	24	1	termux:make	Generador de builds.
+=htop	htop (Termux)	termux	htop	System	8	24	1	termux:btop	Monitor de procesos.
+=btop	btop (Termux)	termux	btop	System	10	24	1	termux:htop	Monitor de procesos.
+=tmux	tmux (Termux)	termux	tmux	Utility	8	24	1	termux:screen	Multiplexor de terminal.
+=screen	screen (Termux)	termux	screen	Utility	8	24	1	termux:tmux	Multiplexor de terminal.
+=openssh	OpenSSH (Termux)	termux	openssh	Utility	18	24	1	termux:rsync	Cliente/servidor SSH.
+=rsync	rsync (Termux)	termux	rsync	Utility	12	24	1	termux:openssh	Sincronización de archivos.
+=sqlite	sqlite (Termux)	termux	sqlite	Development	15	24	1	termux:python	Base de datos.
+=jq	jq (Termux)	termux	jq	Utility	6	24	1	termux:python	Procesamiento JSON.
+=7zip	7-Zip (Termux)	termux	7zip	Utility	12	24	1	termux:unrar	Compresión.
+=unrar	unrar (Termux)	termux	unrar	Utility	8	24	1	termux:7zip	Descompresión RAR.
+=zip	zip (Termux)	termux	zip	Utility	4	24	1	termux:unzip	Compresión.
+=unzip	unzip (Termux)	termux	unzip	Utility	4	24	1	termux:zip	Descompresión.
+=adb	adb (Termux)	termux	adb	Development	15	24	1	termux:termux-tools	Depuración Android.
+=tcpdump	tcpdump (Termux)	termux	tcpdump	Utility	10	24	1	none	Captura de red (puede requerir permisos).
+=nmap	nmap (Termux)	termux	nmap	Utility	25	24	1	none	Escaneo de red.
+docker	proot-distro (alternativa)	termux	proot-distro	Development	120	24	1	none	Docker no funciona de forma nativa en Android sin root; se propone proot-distro.
+virtualbox	No aplicable (emulador de PC)	none	virtualbox	Emulator	0	21	0	termux:proot-distro	No se puede ejecutar VirtualBox en Android.
+vmware	No aplicable (emulador de PC)	none	vmware	Emulator	0	21	0	termux:proot-distro	No se puede ejecutar VMware en Android.
+virt-manager	No aplicable (emulador de PC)	none	virt-manager	Emulator	0	21	0	termux:proot-distro	No aplicable.
+=boxes	No aplicable (virtualización de PC)	none	gnome-boxes	Emulator	0	21	0	termux:proot-distro	No aplicable.
+genymotion	No aplicable (emulador Android en PC)	none	genymotion	Emulator	0	21	0	none	En Android no tiene sentido.
+waydroid	No aplicable (Android en Linux)	none	waydroid	Emulator	0	21	0	none	Ya estás en Android.
+dosbox	Emulador DOS (alternativa)	search	DOS emulator	Game	40	21	0	fdroid:DOS emulator	No hay equivalente directo verificado.
+=dolphin	Emulador Dolphin (alternativa)	search	Dolphin emulator	Game	60	23	0	search:Dolphin emulator	No hay port oficial en Play Store.
+wine	No aplicable (Wine)	none	wine	Utility	0	21	0	termux:proot-distro	Wine para Android no es equivalente; usa proot-distro.
+winetricks	No aplicable (Wine)	none	winetricks	Utility	0	21	0	termux:proot-distro	No aplicable.
+bottles	No aplicable (Wine)	none	bottles	Utility	0	21	0	termux:proot-distro	No aplicable.
+steam	Steam	play	com.valvesoftware.android.steam.community	Game	120	23	1	search:Steam	Cliente oficial (no incluye todos los juegos de escritorio).
+
+gparted	No aplicable (particionado de PC)	none	gparted	System	0	21	0	none	Android no permite reparticionar el almacenamiento interno desde una app normal.
+disks	No aplicable (gestor de discos de PC)	none	gnome-disks	System	0	21	0	none	Usa los ajustes de almacenamiento de Android.
+=timeshift	No aplicable (copias de sistema PC)	none	timeshift	System	0	21	0	none	No aplicable en Android.
+bleachbit	Limpiador (alternativa)	search	cleaner	System	20	21	0	fdroid:cleaner	Android ya incluye limpieza de caché.
+deemix-gui	Descarga de música	search	offline music	Audio	25	21	0	search:music offline	Alternativa legal.
+filezilla	Cliente SFTP (Termux)	termux	openssh	Utility	18	24	1	termux:rsync	En Android usa SSH/SFTP desde Termux o una app de archivos.
+wireshark	tcpdump (Termux)	termux	tcpdump	Utility	10	24	1	none	Sin GUI en Android.
+webhttrack	Copia de sitios web (alternativa)	search	offline web page	Utility	20	21	0	fdroid:offline web	No hay equivalente directo.
+=vnc	VNC Viewer	play	com.realvnc.vncviewer	RemoteAccess	20	21	1	fdroid:VNC Viewer	Cliente VNC.
+format	No aplicable (formateo de PC)	none	format	System	0	21	0	none	No aplicable.
+=google earth	Google Maps	play	com.google.android.apps.maps	Maps	90	21	1	search:maps	Google Earth no tiene app Android equivalente; se propone Maps.
+=browse mirrored websites	Copia web sin conexión (alternativa)	search	offline web page	Utility	20	21	0	search:offline web	No hay equivalente directo.
+=vnc server	No aplicable (servidor VNC en PC)	none	vncserver	RemoteAccess	0	21	0	play:com.realvnc.vncviewer	En Android se usa el cliente VNC, no el servidor del escritorio.
+=jdownloader	Gestor de descargas (alternativa)	search	download manager	Utility	25	21	0	fdroid:download manager	No hay equivalente directo.
+=amule	Cliente eMule (alternativa)	search	P2P client	P2P	30	21	0	search:P2P	No hay cliente eMule oficial en Android.
+=ktorrent	Cliente BitTorrent (alternativa)	fdroid	org.proninyaroslav.libretorrent	P2P	30	21	1	search:torrent	LibreTorrent es la alternativa F-Droid.
+transmission	LibreTorrent (alternativa)	fdroid	org.proninyaroslav.libretorrent	P2P	30	21	1	search:torrent	Transmission no tiene cliente oficial en Android.
+=xfburn	No aplicable (grabación de discos)	none	xfburn	System	0	21	0	none	Android no tiene unidad de discos.
