@@ -16,8 +16,8 @@ Este repositorio vive en dos plataformas y se sincroniza automáticamente en
 2. GitLab CI ejecuta `.gitlab-ci.yml`: valida el catálogo y replica a GitHub.
 3. Los commits generados por el espejo llevan `[skip mirror]` o `[mirror-skip]`
    para evitar bucles.
-4. Ante divergencias se usa `git merge`, nunca `--force`, salvo en el espejo
-   estándar de ramas/etiquetas.
+4. Ante divergencias se usa `git merge`, nunca `--force` (las ramas protegidas
+   de GitLab no admiten force push).
 
 ## Credenciales
 
