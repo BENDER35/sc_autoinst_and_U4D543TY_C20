@@ -59,3 +59,11 @@ Perfil de móvil: prioriza apps de usuario y paquetes Termux; mantiene margen de
 - No elude permisos de Android ni instala apps de usuario en silencio.
 - No borra aplicaciones ni datos del dispositivo.
 - No accede a otros equipos de la red.
+
+
+## Apéndice: versión Windows (.NET)
+
+1. Instala el SDK de .NET 10 y abre PowerShell en `dotnet/MirrorNet`.
+2. Compila con `dotnet publish -c Release -r win-x64 --self-contained false`.
+3. Define `GITLAB_TOKEN` o `GH_TOKEN` y ejecuta `MirrorNet.exe --to=gitlab` o `--to=github`.
+4. El programa comprueba cada código de salida de `git` y avisa si falla algo.

@@ -42,3 +42,11 @@ requieren confirmación manual.
 ## 5. Perfil
 
 Perfil de móvil: prioriza apps d'usuariu y paquetes Termux; caltién 512 MB de marxe. Evidencia: mDNS Android_U4D543TY.local + servicio _nearbypresence._tcp en el puerto 33051.
+
+
+## Apéndiz: versión de Windows (.NET)
+
+1. Instala’l SDK de .NET 10 y abre PowerShell en `dotnet/MirrorNet`.
+2. Compila con `dotnet publish -c Release -r win-x64 --self-contained false`.
+3. Define `GITLAB_TOKEN` o `GH_TOKEN` y executa `MirrorNet.exe --to=gitlab` o `--to=github`.
+4. El programa comprueba cada códigu de salida de `git` y avisa si da fallu daqué.

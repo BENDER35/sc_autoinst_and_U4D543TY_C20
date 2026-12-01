@@ -49,3 +49,11 @@ Phone profile: prioritizes user apps and Termux packages; keeps a 512 MB margin.
 
 It never bypasses Android permissions, deletes apps/data, or accesses other
 machines on the network.
+
+
+## Appendix: Windows (.NET) version
+
+1. Install the .NET 10 SDK and open PowerShell in `dotnet/MirrorNet`.
+2. Publish with `dotnet publish -c Release -r win-x64 --self-contained false`.
+3. Set `GITLAB_TOKEN` or `GH_TOKEN` and run `MirrorNet.exe --to=gitlab` or `--to=github`.
+4. The program checks every `git` exit code and reports failures.
