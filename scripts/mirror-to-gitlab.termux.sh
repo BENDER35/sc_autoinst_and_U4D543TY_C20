@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # ESPEJO ESTANDAR - Termux/Android
 # Instalacion: pkg update && pkg install git openssh
 # Uso: export GITLAB_TOKEN=... && ./scripts/mirror-to-gitlab.termux.sh
@@ -31,5 +32,5 @@ done < <(git for-each-ref --format='%(refname)' refs/remotes/origin/)
 
 (( ${#refspecs[@]} > 0 )) || { printf '[error] no se encontraron ramas en origin\n' >&2; exit 1; }
 
-git -c credential.helper= push --prune "${REMOTE_NAME}" "${refspecs[@]}" 'refs/tags/*:refs/tags/*'
+git -c credential.helper= push --force --prune "${REMOTE_NAME}" "${refspecs[@]}" 'refs/tags/*:refs/tags/*'
 printf '[ok] espejo GitHub -> GitLab actualizado\n'
