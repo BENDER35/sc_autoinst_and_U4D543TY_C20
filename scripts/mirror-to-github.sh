@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ESPEJO ESTANDAR
-# GitLab CI -> GitHub: empuja ramas y etiquetas a GitHub.
+# GitLab -> GitHub: empuja ramas y etiquetas a GitHub.
 set -euo pipefail
 
 : "${GH_TOKEN:?Define GH_TOKEN (variable CI/CD en GitLab)}"

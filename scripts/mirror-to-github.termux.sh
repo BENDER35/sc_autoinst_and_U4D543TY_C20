@@ -6,7 +6,7 @@ if [[ ! -d /data/data/com.termux/files/usr ]] && [[ -z "${TERMUX_VERSION:-}" ]];
   printf '[aviso] Script preparado para Termux; funciona tambien en Linux con git instalado.\n' >&2
 fi
 # ESPEJO ESTANDAR
-# GitLab CI -> GitHub: empuja ramas y etiquetas a GitHub.
+# GitLab -> GitHub: empuja ramas y etiquetas a GitHub.
 set -euo pipefail
 
 : "${GH_TOKEN:?Define GH_TOKEN (variable CI/CD en GitLab)}"

@@ -1,4 +1,9 @@
-# Autoinstalador Android — Android_U4D543TY (`sc_autoinst_and_U4D543TY_C20`)
+# Mirror Status
+- GitHub: https://github.com/BENDER35/sc_autoinst_and_U4D543TY_C20
+- GitLab: https://gitlab.com/BENDER_5000/sc_autoinst_and_U4D543TY_C20
+
+This project is mirrored between GitHub and GitLab for backup and accessibility.
+
 
 Misma estructura que los autoinstaladores `sc_autoinst_*_C20`, aplicada a un
 **dispositivo Android concreto de la red local**: Android_U4D543TY (192.168.1.25).
@@ -107,3 +112,33 @@ $env:GH_TOKEN = "tu-token-de-github"
 ```
 
 Los repositorios de destino ya vienen configurados en `mirror.json`; también puedes indicarlos con `--repo=owner/name.git`.
+
+
+## Uso en Windows
+
+- **WSL2 (recomendado):** `wsl --install`, después abre Ubuntu y ejecuta los scripts `.sh` como en Linux.
+- **PowerShell nativo:** los scripts de espejo tienen versión `.ps1` en `scripts/`:
+
+```powershell
+$env:GITLAB_TOKEN = "tu-token-de-gitlab"
+.\scripts\mirror-to-gitlab.ps1
+$env:GH_TOKEN = "tu-token-de-github"
+.\scripts\mirror-to-github.ps1
+```
+
+- Si el script principal solo existe en Bash, ejecútalo desde WSL o Git Bash.
+
+
+## Uso en Android
+
+- **Termux (recomendado):** instala Termux desde F-Droid y ejecuta `pkg update && pkg install git openssh`; después clona el repositorio con `git clone <url>`.
+- **Scripts de espejo para Termux:** están en `scripts/` con el sufijo `.termux.sh`:
+
+```bash
+export GITLAB_TOKEN="tu-token-de-gitlab"
+./scripts/mirror-to-gitlab.termux.sh
+export GH_TOKEN="tu-token-de-github"
+./scripts/mirror-to-github.termux.sh
+```
+
+- Los scripts `.sh` originales también funcionan en Termux. Si alguna herramienta requiere escritorio, usa `proot-distro install ubuntu`.

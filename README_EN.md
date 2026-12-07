@@ -63,3 +63,33 @@ $env:GH_TOKEN = "your-github-token"
 ```
 
 Target repositories are preconfigured in `mirror.json`; you can also pass `--repo=owner/name.git`.
+
+
+## Windows usage
+
+- **WSL2 (recommended):** run `wsl --install`, open Ubuntu and use the `.sh` scripts as on Linux.
+- **Native PowerShell:** the mirror scripts have `.ps1` versions in `scripts/`:
+
+```powershell
+$env:GITLAB_TOKEN = "your-gitlab-token"
+.\scripts\mirror-to-gitlab.ps1
+$env:GH_TOKEN = "your-github-token"
+.\scripts\mirror-to-github.ps1
+```
+
+- If the main script is Bash-only, run it from WSL or Git Bash.
+
+
+## Android usage
+
+- **Termux (recommended):** install Termux from F-Droid, run `pkg update && pkg install git openssh`, then clone the repository with `git clone <url>`.
+- **Termux mirror scripts:** available in `scripts/` with the `.termux.sh` suffix:
+
+```bash
+export GITLAB_TOKEN="your-gitlab-token"
+./scripts/mirror-to-gitlab.termux.sh
+export GH_TOKEN="your-github-token"
+./scripts/mirror-to-github.termux.sh
+```
+
+- The original `.sh` scripts also work in Termux. If a tool needs a desktop environment, use `proot-distro install ubuntu`.
